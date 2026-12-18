@@ -1,12 +1,17 @@
-﻿using StreamingApp.Domain.Enums;
+﻿using StreamingApp.Domain.Entities.Dtos.Twitch;
+using StreamingApp.Domain.Enums;
 
-namespace StreamingApp.Domain.Entities.Dtos.Twitch;
+namespace StreamingApp.Domain.Entities.Dtos;
 
 /// <summary>
 /// Message with all Inortant information comming from Twitch / (Youtube)
 /// new essageDto(isCommand, channel, colorHex replayMessage, message, emoteReplacedMessage, emotes, badges, origin, auth, specialMessage, effect, isSub, subCount, isUsed, messageId, userId, userName, displayName, utcNow)
 /// </summary>
 public class MessageDto(
+    string messageId,
+    string userId,
+    string userName,
+    string displayName,
     bool isCommand,
     string channel,
     string colorHex,
@@ -22,13 +27,16 @@ public class MessageDto(
     bool isSub,
     int subCount,
     bool isUsed,
-    string messageId,
-    string userId,
-    string userName,
-    string displayName,
     DateTime utcNow)
-    : TwitchBase(messageId, userId, userName, displayName, utcNow)
 {
+    public string MessageId { get; set; } = messageId;
+
+    public string UserId { get; set; } = userId;
+
+    public string UserName { get; set; } = userName;
+
+    public string DisplayName { get; set; } = displayName;
+
     public bool IsCommand { get; set; } = isCommand;
 
     public string Channel { get; set; } = channel;
@@ -59,4 +67,6 @@ public class MessageDto(
     public int SubCount { get; set; } = subCount;
 
     public bool IsUsed { get; set; } = isUsed;
+
+    public DateTime Date { get; set; } = utcNow;
 }

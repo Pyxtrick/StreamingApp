@@ -1,5 +1,4 @@
-﻿using StreamingApp.Domain.Entities.Dtos.Twitch;
-using StreamingApp.Domain.Enums;
+﻿using StreamingApp.Domain.Enums;
 
 namespace StreamingApp.Domain.Entities.Dtos;
 

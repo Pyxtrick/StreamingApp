@@ -7,6 +7,7 @@ using StreamingApp.Core.Queries.Alerts.Interfaces;
 using StreamingApp.Core.Queries.Logic.Interfaces;
 using StreamingApp.DB;
 using StreamingApp.Domain.Entities.APIs;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.Dtos.Twitch;
 using StreamingApp.Domain.Entities.InternalDB.Trigger;
 using StreamingApp.Domain.Enums;
@@ -56,7 +57,7 @@ public class ManageAlert : IManageAlert
                 // TODO: TTS Message Play
                 // TODO: able to skip TTS Message or Mute it => Frontend
                 // TODO: Show emote
-                MessageDto highlightChatMessage = new(false, messageAlertDto.Channel, messageAlertDto.UserId, messageAlertDto.UserName, messageAlertDto.UserName, messageAlertDto.ColorHex, messageAlertDto.Emotes, new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, messageAlertDto.AlertType.ToString(), null, messageAlertDto.Message, messageAlertDto.EmoteReplacedMessage, DateTime.Now);
+                MessageDto highlightChatMessage = new("", messageAlertDto.UserId, messageAlertDto.UserName, messageAlertDto.UserName, false, messageAlertDto.Channel, messageAlertDto.ColorHex, messageAlertDto.AlertType.ToString(), messageAlertDto.Message, messageAlertDto.EmoteReplacedMessage, messageAlertDto.Emotes, new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
 
                 await _clientHub.Clients.All.SendAsync("ReceiveHighlightMessage", highlightChatMessage);
             }
@@ -90,7 +91,7 @@ public class ManageAlert : IManageAlert
             message = $"Fallowed";
         }
 
-        MessageDto chatMessage = new(false, messageAlertDto.Channel, messageAlertDto.UserId, messageAlertDto.UserName, messageAlertDto.UserName, messageAlertDto.ColorHex, messageAlertDto.Emotes, new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, messageAlertDto.AlertType.ToString(), null, message, messageAlertDto.EmoteReplacedMessage, DateTime.Now);
+        MessageDto chatMessage = new(messageAlertDto.AlertType.ToString(), null, message, messageAlertDto.EmoteReplacedMessage, false, messageAlertDto.Channel, messageAlertDto.UserId, messageAlertDto.UserName, messageAlertDto.UserName, messageAlertDto.ColorHex, messageAlertDto.Emotes, new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
         await _clientHub.Clients.All.SendAsync("displayEventMessages", chatMessage);
 
         return message;
@@ -114,8 +115,8 @@ public class ManageAlert : IManageAlert
 
             string eventMessage = $"{raidDto.utcNow} was last seen Playing {channelInfo.GameName}";
 
-            MessageDto annoucementMessage = new(false, raidDto.UserName, "FFFFFF", null, eventMessage, eventMessage, new(), new(), OriginEnum.Twitch,
-                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, null, "000000", raidDto.UserName, raidDto.UserName, DateTime.Now);
+            MessageDto annoucementMessage = new(null, "000000", raidDto.UserName, raidDto.UserName, false, raidDto.UserName, "FFFFFF", null, eventMessage, eventMessage, new(), new(), OriginEnum.Twitch,
+                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
 
             await _clientHub.Clients.All.SendAsync("ReceiveEventMessage", annoucementMessage);
             //_twitchSendRequest.SendAnnouncement(message);
@@ -141,8 +142,8 @@ public class ManageAlert : IManageAlert
 
         await _clientHub.Clients.All.SendAsync("ReceiveAlert", await _raidAlert.Execute(raidDto.Count, image));
 
-        MessageDto chatMessage = new(false, raidDto.UserName, "FFFFFF", null, raidMessage, raidMessage, new(), new(), OriginEnum.Twitch,
-                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, null, "000000", raidDto.UserName, raidDto.UserName, DateTime.Now);
+        MessageDto chatMessage = new(null, "000000", raidDto.UserName, raidDto.UserName, false, raidDto.UserName, "FFFFFF", null, raidMessage, raidMessage, new(), new(), OriginEnum.Twitch,
+                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
 
         await _clientHub.Clients.All.SendAsync("ReceiveOnScreenChatMessage", chatMessage);
     }
@@ -166,13 +167,13 @@ public class ManageAlert : IManageAlert
 
         if (subDto.ChatMessage != null)
         {
-            chatMessage = new(false, subDto.Channel, subDto.ChatMessage.ColorHex, null, $"{message}", subDto.ChatMessage.Message, subDto.ChatMessage.Emotes, new(), OriginEnum.Twitch,
-                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, subDto.MessageId, subDto.UserId, subDto.UserName, subDto.UserName, DateTime.Now);
+            chatMessage = new(subDto.MessageId, subDto.UserId, subDto.UserName, subDto.UserName, false, subDto.Channel, subDto.ChatMessage.ColorHex,
+                null, $"{message}", subDto.ChatMessage.Message, subDto.ChatMessage.Emotes, new(), OriginEnum.Twitch,new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false,  DateTime.Now);
         }
         else
         {
-            chatMessage = new(false, subDto.Channel, subDto.ChatMessage.ColorHex, null, message, message, null, new(), OriginEnum.Twitch,
-                new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, subDto.MessageId, subDto.UserId, subDto.UserName, subDto.UserName, DateTime.Now);
+            chatMessage = new(subDto.MessageId, subDto.UserId, subDto.UserName, subDto.UserName, false, subDto.Channel, subDto.ChatMessage.ColorHex,
+                null, message, message, null, new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
         }
 
         //await _subAlertLoong.Execute(subDto.DisplayName, subDto.GifftedSubCount, rotation, saturation, true, true);

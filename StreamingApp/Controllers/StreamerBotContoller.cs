@@ -4,6 +4,7 @@ using StreamingApp.Core.Commands.DB.CRUD.Interfaces;
 using StreamingApp.Core.Commands.Twitch.Interfaces;
 using StreamingApp.Core.Queries.Alerts.Interfaces;
 using StreamingApp.Core.Utility;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.Dtos.Twitch;
 using StreamingApp.Domain.Enums;
 
@@ -48,7 +49,7 @@ public class StreamerBotContoller : ControllerBase
     [HttpGet("Command")]
     public async Task Command([FromServices] IManageMessages manageMessages, string userId, string userName, string message, string broadcastUserName, bool isModerator)
     {
-        MessageDto messsage = new(true, broadcastUserName, userId, userName, userName, null, null, null, OriginEnum.Youtube, null, null, EffectEnum.none, false, 0, false, null, "", null, message, DateTime.Now);
+        MessageDto messsage = new(null, "", null, message, true, broadcastUserName, userId, userName, userName, null, null, null, OriginEnum.Youtube, null, null, EffectEnum.none, false, 0, false,  DateTime.Now);
 
         await manageMessages.ExecuteOne(messsage);
     }

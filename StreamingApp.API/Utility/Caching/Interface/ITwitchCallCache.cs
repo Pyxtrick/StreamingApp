@@ -1,4 +1,4 @@
-﻿using StreamingApp.Domain.Entities.Dtos.Twitch;
+﻿using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Enums;
 
 namespace StreamingApp.API.Utility.Caching.Interface;

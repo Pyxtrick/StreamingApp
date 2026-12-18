@@ -1,4 +1,4 @@
-﻿using StreamingApp.Domain.Entities.Dtos.Twitch;
+﻿using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.InternalDB.Trigger;
 
 namespace StreamingApp.Core.Commands.Twitch.Interfaces;

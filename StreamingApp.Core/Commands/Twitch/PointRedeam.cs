@@ -4,7 +4,7 @@ using StreamingApp.API.SignalRHub;
 using StreamingApp.Core.Commands.DB.CRUD.Interfaces;
 using StreamingApp.Core.Commands.Twitch.Interfaces;
 using StreamingApp.DB;
-using StreamingApp.Domain.Entities.Dtos.Twitch;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Enums;
 
 namespace StreamingApp.Core.Commands.Twitch;
@@ -37,7 +37,7 @@ public class PointRedeam : IPointRedeam
 
         string message = $"{userName} Redeamed {rewardName}";
 
-        MessageDto chatMessage = new(false, "channel", "#ff6b6b", null, message, message, new(), new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, "messageId", userId, userName, userName, DateTime.Now);
+        MessageDto chatMessage = new("messageId", userId, userName, userName, false, "channel", "#ff6b6b", null, message, message, new(), new(), OriginEnum.Twitch, new() { AuthEnum.Undefined }, new(), EffectEnum.none, false, 0, false, DateTime.Now);
         await _hubContext.Clients.All.SendAsync("ReceiveEventMessage", chatMessage);
     }
 }

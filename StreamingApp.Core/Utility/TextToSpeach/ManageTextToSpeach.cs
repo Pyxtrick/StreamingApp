@@ -2,7 +2,7 @@
 using StreamingApp.Core.Utility.TextToSpeach.Cache;
 using StreamingApp.DB;
 using StreamingApp.Domain.Entities;
-using StreamingApp.Domain.Entities.Dtos.Twitch;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Enums;
 
 namespace StreamingApp.Core.Utility.TextToSpeach;

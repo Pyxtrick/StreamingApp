@@ -4,7 +4,7 @@ using StreamingApp.API.Interfaces;
 using StreamingApp.API.SignalRHub;
 using StreamingApp.Core.Queries.Logic.Interfaces;
 using StreamingApp.DB;
-using StreamingApp.Domain.Entities.Dtos.Twitch;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.InternalDB.Trigger;
 using StreamingApp.Domain.Entities.InternalDB.User;
 using StreamingApp.Domain.Enums;

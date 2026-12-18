@@ -4110,59 +4110,11 @@ export interface ICacheResponse {
     emotes: EmoteDto[];
 }
 
-export class TwitchBase implements ITwitchBase {
+export class MessageDto implements IMessageDto {
     messageId!: string;
     userId!: string;
     userName!: string;
     displayName!: string;
-    date!: Date;
-
-    constructor(data?: ITwitchBase) {
-        if (data) {
-            for (var property in data) {
-                if (data.hasOwnProperty(property))
-                    (this as any)[property] = (data as any)[property];
-            }
-        }
-    }
-
-    init(_data?: any) {
-        if (_data) {
-            this.messageId = _data["messageId"] !== undefined ? _data["messageId"] : null as any;
-            this.userId = _data["userId"] !== undefined ? _data["userId"] : null as any;
-            this.userName = _data["userName"] !== undefined ? _data["userName"] : null as any;
-            this.displayName = _data["displayName"] !== undefined ? _data["displayName"] : null as any;
-            this.date = _data["date"] ? new Date(_data["date"].toString()) : null as any;
-        }
-    }
-
-    static fromJS(data: any): TwitchBase {
-        data = typeof data === 'object' ? data : {};
-        let result = new TwitchBase();
-        result.init(data);
-        return result;
-    }
-
-    toJSON(data?: any) {
-        data = typeof data === 'object' ? data : {};
-        data["messageId"] = this.messageId !== undefined ? this.messageId : null as any;
-        data["userId"] = this.userId !== undefined ? this.userId : null as any;
-        data["userName"] = this.userName !== undefined ? this.userName : null as any;
-        data["displayName"] = this.displayName !== undefined ? this.displayName : null as any;
-        data["date"] = this.date ? this.date.toISOString() : null as any;
-        return data;
-    }
-}
-
-export interface ITwitchBase {
-    messageId: string;
-    userId: string;
-    userName: string;
-    displayName: string;
-    date: Date;
-}
-
-export class MessageDto extends TwitchBase implements IMessageDto {
     isCommand!: boolean;
     channel!: string;
     colorHex!: string;
@@ -4178,9 +4130,15 @@ export class MessageDto extends TwitchBase implements IMessageDto {
     isSub!: boolean;
     subCount!: number;
     isUsed!: boolean;
+    date!: Date;
 
     constructor(data?: IMessageDto) {
-        super(data);
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
         if (!data) {
             this.emotes = [];
             this.auth = [];
@@ -4188,9 +4146,12 @@ export class MessageDto extends TwitchBase implements IMessageDto {
         }
     }
 
-    override init(_data?: any) {
-        super.init(_data);
+    init(_data?: any) {
         if (_data) {
+            this.messageId = _data["messageId"] !== undefined ? _data["messageId"] : null as any;
+            this.userId = _data["userId"] !== undefined ? _data["userId"] : null as any;
+            this.userName = _data["userName"] !== undefined ? _data["userName"] : null as any;
+            this.displayName = _data["displayName"] !== undefined ? _data["displayName"] : null as any;
             this.isCommand = _data["isCommand"] !== undefined ? _data["isCommand"] : null as any;
             this.channel = _data["channel"] !== undefined ? _data["channel"] : null as any;
             this.colorHex = _data["colorHex"] !== undefined ? _data["colorHex"] : null as any;
@@ -4234,18 +4195,23 @@ export class MessageDto extends TwitchBase implements IMessageDto {
             this.isSub = _data["isSub"] !== undefined ? _data["isSub"] : null as any;
             this.subCount = _data["subCount"] !== undefined ? _data["subCount"] : null as any;
             this.isUsed = _data["isUsed"] !== undefined ? _data["isUsed"] : null as any;
+            this.date = _data["date"] ? new Date(_data["date"].toString()) : null as any;
         }
     }
 
-    static override fromJS(data: any): MessageDto {
+    static fromJS(data: any): MessageDto {
         data = typeof data === 'object' ? data : {};
         let result = new MessageDto();
         result.init(data);
         return result;
     }
 
-    override toJSON(data?: any) {
+    toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
+        data["messageId"] = this.messageId !== undefined ? this.messageId : null as any;
+        data["userId"] = this.userId !== undefined ? this.userId : null as any;
+        data["userName"] = this.userName !== undefined ? this.userName : null as any;
+        data["displayName"] = this.displayName !== undefined ? this.displayName : null as any;
         data["isCommand"] = this.isCommand !== undefined ? this.isCommand : null as any;
         data["channel"] = this.channel !== undefined ? this.channel : null as any;
         data["colorHex"] = this.colorHex !== undefined ? this.colorHex : null as any;
@@ -4277,12 +4243,16 @@ export class MessageDto extends TwitchBase implements IMessageDto {
         data["isSub"] = this.isSub !== undefined ? this.isSub : null as any;
         data["subCount"] = this.subCount !== undefined ? this.subCount : null as any;
         data["isUsed"] = this.isUsed !== undefined ? this.isUsed : null as any;
-        super.toJSON(data);
+        data["date"] = this.date ? this.date.toISOString() : null as any;
         return data;
     }
 }
 
-export interface IMessageDto extends ITwitchBase {
+export interface IMessageDto {
+    messageId: string;
+    userId: string;
+    userName: string;
+    displayName: string;
     isCommand: boolean;
     channel: string;
     colorHex: string;
@@ -4298,6 +4268,7 @@ export interface IMessageDto extends ITwitchBase {
     isSub: boolean;
     subCount: number;
     isUsed: boolean;
+    date: Date;
 }
 
 export class EmoteSetDto implements IEmoteSetDto {
@@ -4406,6 +4377,58 @@ export enum EffectEnum {
     Randamise = 8,
     Translatehell = 9,
     Gigantify = 10,
+}
+
+export class TwitchBase implements ITwitchBase {
+    messageId!: string;
+    userId!: string;
+    userName!: string;
+    displayName!: string;
+    date!: Date;
+
+    constructor(data?: ITwitchBase) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.messageId = _data["messageId"] !== undefined ? _data["messageId"] : null as any;
+            this.userId = _data["userId"] !== undefined ? _data["userId"] : null as any;
+            this.userName = _data["userName"] !== undefined ? _data["userName"] : null as any;
+            this.displayName = _data["displayName"] !== undefined ? _data["displayName"] : null as any;
+            this.date = _data["date"] ? new Date(_data["date"].toString()) : null as any;
+        }
+    }
+
+    static fromJS(data: any): TwitchBase {
+        data = typeof data === 'object' ? data : {};
+        let result = new TwitchBase();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["messageId"] = this.messageId !== undefined ? this.messageId : null as any;
+        data["userId"] = this.userId !== undefined ? this.userId : null as any;
+        data["userName"] = this.userName !== undefined ? this.userName : null as any;
+        data["displayName"] = this.displayName !== undefined ? this.displayName : null as any;
+        data["date"] = this.date ? this.date.toISOString() : null as any;
+        return data;
+    }
+}
+
+export interface ITwitchBase {
+    messageId: string;
+    userId: string;
+    userName: string;
+    displayName: string;
+    date: Date;
 }
 
 export class SubDto extends TwitchBase implements ISubDto {

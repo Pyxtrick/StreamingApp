@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.Dtos.Twitch;
 using StreamingApp.Domain.Enums;
 using TwitchLib.Client.Models;
@@ -11,6 +12,10 @@ public class TwitchMappingProfile : Profile
     {
         CreateMap<ChatMessage, MessageDto>()
             .ConstructUsing(x => new MessageDto(
+                x.Id,
+                x.UserId,
+                x.Username,
+                x.DisplayName,
                 false,
                 x.Channel,
                 x.HexColor,
@@ -26,10 +31,6 @@ public class TwitchMappingProfile : Profile
                 x.UserDetail.IsSubscriber,
                 x.SubscribedMonthCount,
                 false,
-                x.Id,
-                x.UserId,
-                x.Username,
-                x.DisplayName,
                 DateTime.UtcNow
             ));
 
@@ -104,6 +105,10 @@ public class TwitchMappingProfile : Profile
                 x.MsgParamCumulativeMonths,
                 (TierEnum)Enum.Parse(typeof(TierEnum), x.MsgParamSubPlan.ToString()),
                 new MessageDto(
+                    x.Id,
+                    null,
+                    x.ResubMessage,
+                    x.Emotes,
                     false,
                     x.RoomId,
                     x.UserId,
@@ -119,10 +124,6 @@ public class TwitchMappingProfile : Profile
                     true,
                     x.MsgParamCumulativeMonths,
                     false,
-                    x.Id,
-                    null,
-                    x.ResubMessage,
-                    x.Emotes,
                     DateTime.UtcNow
                 ),
                 false,

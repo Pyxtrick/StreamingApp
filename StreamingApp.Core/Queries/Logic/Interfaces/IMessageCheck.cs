@@ -1,4 +1,4 @@
-﻿using StreamingApp.Domain.Entities.Dtos.Twitch;
+﻿using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.InternalDB.User;
 
 namespace StreamingApp.Core.Queries.Logic.Interfaces;
