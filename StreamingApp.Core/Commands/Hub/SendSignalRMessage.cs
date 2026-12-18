@@ -5,6 +5,7 @@ using StreamingApp.Core.Queries.Translate;
 using StreamingApp.DB;
 using StreamingApp.Domain.Entities.Dtos;
 using StreamingApp.Domain.Entities.Dtos.Twitch;
+using StreamingApp.Domain.Entities.InternalDB.Trigger;
 using StreamingApp.Domain.Entities.InternalDB.User;
 using StreamingApp.Domain.Enums;
 using System.Text.RegularExpressions;
@@ -148,6 +149,15 @@ public class SendSignalRMessage : ISendSignalRMessage
     {
         await _hubContext.Clients.All.SendAsync("ReceiveAlert", alert);
         await _hubContext.Clients.All.SendAsync("ReceiveEventMessage", messageDto);
+    }
+
+    public async Task SendPinEmote(PinDto pindData, MessageDto? messageDto)
+    {
+        await _hubContext.Clients.All.SendAsync("ReceivePinEmote", pindData);
+        if (messageDto != null)
+        {
+            await _hubContext.Clients.All.SendAsync("ReceiveSpecialMessage", messageDto);
+        }
     }
 
     public async Task SendBannedEventMessage(BannedUserDto bannedUser)

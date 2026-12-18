@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using StreamingApp.API.BetterTV_7TV;
 using StreamingApp.API.Interfaces;
+using StreamingApp.Core.Commands.Hub;
 using StreamingApp.Core.Commands.Twitch.Interfaces;
 using StreamingApp.DB;
 using StreamingApp.Domain.Entities.Dtos;
@@ -19,11 +20,14 @@ public class ManageCommandsWithLogic : IManageCommandsWithLogic
 
     private readonly IEmotesApiRequest _emotesApiRequest;
 
-    public ManageCommandsWithLogic(UnitOfWorkContext unitOfWork, ITwitchSendRequest sendRequest, IEmotesApiRequest emotesApiRequest)
+    private readonly ISendSignalRMessage _sendSignalRMessage;
+
+    public ManageCommandsWithLogic(UnitOfWorkContext unitOfWork, ITwitchSendRequest sendRequest, IEmotesApiRequest emotesApiRequest, ISendSignalRMessage sendSignalRMessage)
     {
         _unitOfWork = unitOfWork;
         _twitchSendRequest = sendRequest;
         _emotesApiRequest = emotesApiRequest;
+        _sendSignalRMessage = sendSignalRMessage;
     }
 
     public async Task Execute(MessageDto messageDto, CommandAndResponse commandAndResponse)
@@ -191,6 +195,37 @@ public class ManageCommandsWithLogic : IManageCommandsWithLogic
                 var streamHistory = await _unitOfWork.StreamHistory.OrderBy(sh => sh.StreamStart).LastAsync();
 
                 response = $"The stream is also live on YouTube: {streamHistory.VodUrl}";
+            }
+            else if (splitMessage[0].Equals("!pin"))
+            {
+                try
+                {
+                    //[X 0-100] [Y 0-100] [Flip Boolean] [Rotation 0-360] [Size 25-200] [Emote] [Text]
+                    PinDto pinData = new(int.Parse(splitMessage[1]), int.Parse(splitMessage[2]), bool.Parse(splitMessage[3]), int.Parse(splitMessage[4]), int.Parse(splitMessage[5]), messageDto.Emotes.FirstOrDefault(t => t.Name.Equals(splitMessage[6])));
+
+                    var text = "";
+                    if (splitMessage.Length > 6)
+                    {
+                        text += "Pin Message:";
+                        foreach (var word in splitMessage.Skip(7))
+                        {
+                            text += $" {word}";
+                        }
+                    }
+                    MessageDto? message = null;
+                    if (text.Length > 0)
+                    {
+                        message = messageDto;
+                        message.Message = text;
+                    }
+
+                    await _sendSignalRMessage.SendPinEmote(pinData, message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex);
+                    response = commandAndResponse.Response;
+                }
             }
             else if (messageDto.Auth.Min() <= AuthEnum.Mod)
             {

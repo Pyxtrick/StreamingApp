@@ -6,8 +6,9 @@ namespace StreamingApp.Core.Commands.Hub;
 
 public interface ISendSignalRMessage
 {
-    Task SendAlertAndEventMessage(User user, MessageDto messageDto, AlertDto alert);
     Task SendChatMessage(User user, MessageDto messageDto);
+    Task SendAlertAndEventMessage(User user, MessageDto messageDto, AlertDto alert);
+    Task SendPinEmote(PinDto pindData, MessageDto messageDto);
     Task SendBannedEventMessage(BannedUserDto bannedUser);
     Task TranslateMessage(MessageDto messageDto);
 }
